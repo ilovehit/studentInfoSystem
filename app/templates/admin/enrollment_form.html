@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block page_content %}
+<h3>{{ action }} Enrollment</h3>
+<form method="post">
+  {{ form.hidden_tag() }}
+  <div class="row">
+    <div class="col-md-6 mb-3">{{ form.student_id.label }} {{ form.student_id(class_='form-select') }}</div>
+    <div class="col-md-6 mb-3">{{ form.course_id.label }} {{ form.course_id(class_='form-select') }}</div>
+    <div class="col-md-4 mb-3">{{ form.semester.label }} {{ form.semester(class_='form-control') }}</div>
+    <div class="col-md-2 mb-3">{{ form.grade.label }} {{ form.grade(class_='form-control') }}</div>
+  </div>
+  {{ form.submit(class_='btn btn-primary') }}
+  <a class="btn btn-secondary" href="{{ url_for('admin.enrollments') }}">Cancel</a>
+</form>
+{% endblock %}
+
+

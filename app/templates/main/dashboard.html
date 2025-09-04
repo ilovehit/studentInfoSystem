@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block page_content %}
+<div class="row">
+  <div class="col-md-4">
+    <div class="card text-bg-primary mb-3"><div class="card-body"><h5>Total Students</h5><h2>{{ total_students }}</h2></div></div>
+  </div>
+  <div class="col-md-4">
+    <div class="card text-bg-success mb-3"><div class="card-body"><h5>Total Courses</h5><h2>{{ total_courses }}</h2></div></div>
+  </div>
+  <div class="col-md-4">
+    <div class="card text-bg-warning mb-3"><div class="card-body"><h5>Total Enrollments</h5><h2>{{ total_enrollments }}</h2></div></div>
+  </div>
+</div>
+
+<div class="card mb-4">
+  <div class="card-body">
+    <h5>Enrollments per Course</h5>
+    <canvas id="chart" height="100" class="mb-3"></canvas>
+    <table class="table" id="courseTable">
+      <thead><tr><th>Course</th><th>Enrollments</th></tr></thead>
+      <tbody>
+        {% for code, count in enrollments_per_course %}
+        <tr><td>{{ code }}</td><td>{{ count }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <a class="btn btn-outline-secondary" href="{{ url_for('main.report_students_csv') }}">CSV</a>
+    <a class="btn btn-outline-secondary" href="{{ url_for('main.report_students_xlsx') }}">Excel</a>
+    <a class="btn btn-outline-secondary" href="{{ url_for('main.report_students_pdf') }}">PDF</a>
+  </div>
+</div>
+
+<script>
+  $(function(){
+    $('#courseTable').DataTable();
+    const labels = [{% for code, count in enrollments_per_course %}'{{ code }}',{% endfor %}];
+    const data = [{% for code, count in enrollments_per_course %}{{ count }},{% endfor %}];
+    new Chart(document.getElementById('chart'), {
+      type: 'bar',
+      data: { labels, datasets: [{ label: 'Enrollments', data, backgroundColor: 'rgba(54,162,235,0.5)' }] },
+      options: { responsive: true, maintainAspectRatio: false }
+    });
+  })
+</script>
+{% endblock %}
+
+

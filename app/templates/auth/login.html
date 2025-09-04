@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block page_content %}
+<div class="row justify-content-center">
+  <div class="col-md-4">
+    <h3>Login</h3>
+    <form method="post">
+      {{ form.hidden_tag() }}
+      <div class="mb-3">{{ form.username.label }} {{ form.username(class_='form-control') }}</div>
+      <div class="mb-3">{{ form.password.label }} {{ form.password(class_='form-control') }}</div>
+      {{ form.submit(class_='btn btn-primary') }}
+      <a class="btn btn-link" href="{{ url_for('auth.register') }}">Register</a>
+    </form>
+  </div>
+  <div class="col-md-4">
+    <div class="card mt-4">
+      <div class="card-body">
+        <h5 class="card-title">Demo Accounts</h5>
+        <p>admin / admin123</p>
+        <p>user / user123</p>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+
+

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block page_content %}
+<h3>{{ action }} Course</h3>
+<form method="post">
+  {{ form.hidden_tag() }}
+  <div class="row">
+    <div class="col-md-4 mb-3">{{ form.code.label }} {{ form.code(class_='form-control') }}</div>
+    <div class="col-md-6 mb-3">{{ form.title.label }} {{ form.title(class_='form-control') }}</div>
+    <div class="col-md-2 mb-3">{{ form.units.label }} {{ form.units(class_='form-control') }}</div>
+  </div>
+  {{ form.submit(class_='btn btn-primary') }}
+  <a class="btn btn-secondary" href="{{ url_for('admin.courses') }}">Cancel</a>
+{% endblock %}
+
+

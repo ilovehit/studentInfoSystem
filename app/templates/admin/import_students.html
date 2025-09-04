@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block page_content %}
+<h3>Import Students (CSV)</h3>
+<form method="post" enctype="multipart/form-data">
+  <div class="mb-3">
+    <input type="file" name="file" class="form-control" accept=".csv" required>
+  </div>
+  <button class="btn btn-primary">Upload</button>
+  <a class="btn btn-outline-secondary" href="{{ url_for('static', filename='samples/students_sample.csv') }}">Download Sample CSV</a>
+{% endblock %}
+
+
